@@ -1,6 +1,6 @@
 "use client";
 
-
+import { useState } from "react";
 
 // ── Skill Data ─────────────────────────
 const SKILLS = [

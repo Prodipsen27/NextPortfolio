@@ -130,7 +130,7 @@ function BioColumn() {
       </p>
 
       <div className="border-l-2 border-cyan-400 pl-4 italic text-gray-400">
-        "I don’t just build apps — I build experiences."
+        &quot;I don’t just build apps — I build systems that think.&quot;
       </div>
 
       <p className="text-gray-400 leading-relaxed">

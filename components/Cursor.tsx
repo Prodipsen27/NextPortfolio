@@ -22,6 +22,8 @@ const [isTouch, setIsTouch] = useState(false);
 useEffect(() => {
   setIsTouch(window.matchMedia("(pointer: coarse)").matches);
 }, []);
+
+
 if (isTouch) return null;
   useEffect(() => {
     const canvas = canvasRef.current!;

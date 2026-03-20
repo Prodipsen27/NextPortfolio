@@ -17,11 +17,11 @@ export default function PageIntro() {
   const [hidden,   setHidden]     = useState(false);
 
   useEffect(() => {
-    // If user already saw the intro this session, skip it instantly
-    if (sessionStorage.getItem("intro-seen")) {
-      setHidden(true);
-      return;
-    }
+  const seen = sessionStorage.getItem("intro-seen");
+  if (seen) {
+    requestAnimationFrame(() => setHidden(true));
+  }
+}, []);
 
     let p = 0;
     const iv = setInterval(() => {

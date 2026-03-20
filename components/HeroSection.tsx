@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Typewriter from "./TypeWriter";
 import { useEffect, useRef } from "react";
-
+ import Image from "next/image";
 const ThreeScene = dynamic(() => import("./ThreeScene"), {
   ssr: false,
 });
@@ -142,12 +142,15 @@ export default function HeroSection() {
       </div>
 
       {/* 🧍 Character */}
-      <img
-        ref={charRef}
-        src="/c4.png"
-        alt="character"
-        className="hero-character"
-      />
+     
+
+<Image
+  src="/character.png"
+  alt="character"
+  width={500}
+  height={500}
+  className="hero-character"
+/>
     </section>
   );
 }
