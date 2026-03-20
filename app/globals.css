@@ -1,26 +1,453 @@
-@import "tailwindcss";
+/* app/globals.css */
 
+/* ── Google Fonts (Tailwind doesn't handle these) ── */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Raleway:ital,wght@0,300;0,400;0,700;1,300&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design Tokens ───────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Backgrounds */
+  --bg:           #04080f;
+  --bg-surface:   #080e1a;
+  --bg-card:      rgba(12, 20, 32, 0.6); /* Translucent for glass effect */
+  
+  /* Brand colors */
+  --accent:       #00d4ff;
+  --accent-dim:   rgba(0, 212, 255, 0.15);
+  --accent2:      #7b2fff;
+  --gold:         #ffc857;
+
+  /* Text */
+  --text-primary:   #e8f4ff;
+  --text-secondary: rgba(232, 244, 255, 0.65); /* Slightly brighter for readability */
+  --text-dim:       #3a5070;
+
+  /* Borders */
+  --border:         rgba(0, 212, 255, 0.15);
+  --border-hover:   rgba(0, 212, 255, 0.5);
+
+  /* Glows */
+  --glow-accent:  0 0 30px rgba(0, 212, 255, 0.25);
+  --glow-gold:    0 0 30px rgba(255, 200, 87, 0.25);
+
+  /* Fonts */
+  --font-display: var(--font-cinzel), Georgia, serif;
+  --font-body:    var(--font-raleway), system-ui, sans-serif;
+
+  /* Layout */
+  --section-px: clamp(24px, 8vw, 96px);
+  --section-py: clamp(80px, 12vh, 140px);
+  --max-w:      1100px;
+
+  /* Animations */
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── Base Reset ─────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  cursor: none; /* Custom cursor */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  /* Added a subtle radial gradient for center lighting, combined with the noise */
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(0, 212, 255, 0.05) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Typography ─────────────────────────────────── */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.1;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s var(--ease-premium);
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+/* ── Reusable Layout Classes ────────────────────── */
+.section {
+  padding: var(--section-py) var(--section-px);
+  position: relative;
+  z-index: 10;
+}
+
+.section-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+/* Section eyebrow label */
+.section-tag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+.section-tag::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 2px; /* Made slightly thicker */
+  background: var(--accent);
+  flex-shrink: 0;
+  box-shadow: 0 0 10px var(--accent); /* Added glow to the line */
+}
+
+/* Big gradient section titles with fluid animation */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 58px);
+  font-weight: 900;
+  margin-bottom: 56px;
+  line-height: 1.05;
+}
+
+.section-title em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 6s ease infinite; /* Animated gradient text */
+}
+
+/* Gradient divider line between sections */
+.section-divider {
+  height: 1px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--border-hover),
+    transparent
+  );
+  opacity: 0.5;
+}
+
+/* ── Scroll Reveal Animations (Upgraded) ────────── */
+/* Base transition settings applied to all reveals */
+.reveal, .reveal-left, .reveal-right, .reveal-blur, .reveal-scale {
+  transition: opacity 0.9s var(--ease-premium), transform 0.9s var(--ease-premium), filter 0.9s var(--ease-premium);
+  will-change: opacity, transform, filter;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+}
+/* New: Premium blur reveal */
+.reveal-blur {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(20px);
+}
+/* New: Premium scale reveal */
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+/* The visible state for ALL reveals */
+.reveal.visible, 
+.reveal-left.visible, 
+.reveal-right.visible,
+.reveal-blur.visible,
+.reveal-scale.visible {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* ── Buttons ─────────────────────────────────────── */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 16px 40px; /* Slightly larger hit area */
+  transition: all 0.4s var(--ease-premium);
+  cursor: none;
+  overflow: hidden; /* For the sweep effect */
+  border-radius: 4px;
+}
+
+/* Button Shimmer Sweep Effect */
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transform: skewX(-20deg);
+  transition: all 0.6s var(--ease-premium);
+}
+.btn:hover::after {
+  left: 150%;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  box-shadow: var(--glow-accent);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.btn-primary:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 10px 40px rgba(0, 212, 255, 0.4);
+}
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-outline {
+  border: 1px solid var(--border-hover);
+  color: var(--accent);
+  background: rgba(0, 212, 255, 0.02);
+  backdrop-filter: blur(4px);
+}
+.btn-outline:hover {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1);
+  color: #fff;
+}
+.btn-outline:active {
+  transform: translateY(0);
+}
+
+/* ── Cards (Glassmorphism & Glow Enhancements) ───── */
+.card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px); /* Glass effect */
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 12px; /* Slight rounding looks more modern */
+  transition: all 0.5s var(--ease-premium);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle inner light reflection */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.06), transparent 40%);
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 20px var(--accent-dim);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* ── Scrollbar ───────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px; /* Slightly wider for usability */
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-left: 1px solid rgba(255,255,255,0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-dim);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ── Selection ───────────────────────────────────── */
+::selection {
+  background: rgba(0, 212, 255, 0.3);
+  color: #fff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5); /* Glow on highlight */
+}
+
+/* ── Custom Cursor Styles (For Step 4 Integration) ─ */
+.cursor-dot, .cursor-outline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.cursor-outline {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--accent-dim);
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+/* Add a class via JS when hovering over clickable elements */
+.cursor-outline.hovering {
+  width: 60px;
+  height: 60px;
+  background-color: rgba(0, 212, 255, 0.1);
+  border-color: var(--accent);
+}
+
+/* ════════════════════════════════════════
+   MOBILE & RESPONSIVE
+════════════════════════════════════════ */
+
+/* ── Tablet ──────────────────────────────────────── */
+@media (max-width: 900px) {
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+  .section {
+    padding-left:  clamp(24px, 5vw, 48px) !important;
+    padding-right: clamp(24px, 5vw, 48px) !important;
+  }
+  .skill-universe {
+    height: 440px !important;
+  }
+}
+
+/* ── Phone ───────────────────────────────────────── */
+@media (max-width: 600px) {
+  /* Re-enable default cursor on touch devices */
+  html { cursor: auto; }
+  .cursor-dot, .cursor-outline { display: none !important; }
+
+  .section {
+    padding-top:    80px !important;
+    padding-bottom: 80px !important;
+  }
+  .hero-stats {
+    flex-wrap: wrap;
+    gap: 20px !important;
+  }
+  .projects-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .skill-universe {
+    height: 360px !important;
+  }
+  .section-title {
+    font-size: clamp(28px, 8vw, 36px) !important;
+    margin-bottom: 40px !important;
+  }
+  .modal-panel {
+    padding: 28px 20px !important;
+    max-height: 92vh !important;
+  }
+  .contact-link-sub {
+    display: none;
+  }
+}
+
+/* ── Reduced motion ──────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:  0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration:  0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Hero Character ───────────────────────────── */
+.hero-character {
+  position: absolute;
+  bottom: -16px;
+  right: 1vw;
+  height: clamp(620px, 40vh, 100px);
+  z-index: 5;
+  pointer-events: none;
+
+  transition: transform 0.2s ease-out;
+
+  filter: drop-shadow(0 0 25px rgba(0,212,255,0.25));
+
+  animation: floatCharacter 6s ease-in-out infinite;
+}
+
+@keyframes floatCharacter {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
 }
