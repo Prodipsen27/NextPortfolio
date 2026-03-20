@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Typewriter from "./Typewriter";
+import Typewriter from "./TypeWriter";
 import { useEffect, useRef } from "react";
 
 const ThreeScene = dynamic(() => import("./ThreeScene"), {
