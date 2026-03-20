@@ -85,7 +85,7 @@ export default function Navbar() {
             textShadow: "0 0 20px rgba(0,212,255,0.4)",
           }}
         >
-          AM
+          PS
         </a>
 
         {/* Desktop links */}

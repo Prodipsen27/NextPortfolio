@@ -158,14 +158,16 @@ export default function HeroSection() {
       {/* 🧍 Character */}
      
 
-<Image
-  src="/c4.png"
+<div className="hidden md:block">
+  {/* Desktop version (your current big image) */}
+  <Image
+  src="/c3.png"
   alt="character"
   width={500}
   height={500}
   className="
-    absolute right-[5%] bottom-0
-    w-[clamp(620px,30vw,420px)]
+    absolute right-[] bottom-0
+    w-[clamp(1220px,0vw,120px)]
     h-auto
     object-contain
     pointer-events-none
@@ -176,6 +178,23 @@ hero-character
     animate-float
   "
 />
+</div>
+
+{/* ✅ Mobile circle avatar */}
+<div className="md:hidden absolute top-[240px] right-[40px] z-20">
+  <div className="relative w-[100px] h-[140px] rounded-full overflow-hidden 
+    border border-neonBlue/40 
+    shadow-[0_0_20px_rgba(0,240,255,0.4)]
+    animate-pulseGlow
+  ">
+    <Image
+      src="/c2.png"
+      alt="character"
+      fill
+      className="object-cover scale-110"
+    />
+  </div>
+</div>
     </section>
   );
 }

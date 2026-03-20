@@ -13,7 +13,7 @@ export default function Footer() {
       zIndex:       10,
     }}>
       Crafted with precision by{" "}
-      <span style={{ color: "var(--accent)" }}>Alex Mercer</span>
+      <span style={{ color: "var(--accent)" }}>Prodip Sengupta</span>
       {" "}·{" "}© {new Date().getFullYear()}
     </footer>
   );
