@@ -436,7 +436,7 @@ a:hover {
   position: absolute;
   bottom: -16px;
   right: 1vw;
-  height: clamp(620px, 40vh, 100px);
+  height: clamp(620px, 45vh, 600px);
   z-index: 5;
   pointer-events: none;
 

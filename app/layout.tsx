@@ -21,14 +21,14 @@ const raleway = Raleway({
 
 // ── Metadata (shows in browser tab + Google) ───────
 export const metadata: Metadata = {
-  title: "Alex Mercer — Full-Stack Engineer",
+  title: "Prodip Sengupta - Gen AI Engineer",
   description:
     "Full-stack engineer building fast, beautiful web experiences. Available for freelance and full-time roles.",
   keywords: ["developer", "full-stack", "Next.js", "React", "portfolio"],
-  authors: [{ name: "Alex Mercer" }],
+  authors: [{ name: "Prodip Sengupta" }],
   openGraph: {
-    title: "Alex Mercer — Full-Stack Engineer",
-    description: "Full-stack engineer. React · Node · TypeScript.",
+    title: "Prodip Sengupta — Full-Stack Engineer",
+    description: "Full-stack engineer. React · Node · Gen AI.",
     type: "website",
   },
 };

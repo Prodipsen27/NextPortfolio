@@ -92,10 +92,24 @@ export default function HeroSection() {
 </div>
 
 <h1 className="text-[clamp(40px,7vw,90px)] font-extrabold leading-[1] tracking-tight">
-  <span className="block text-white">PRODIP</span>
-  <span className="block bg-gradient-to-r from-neonBlue via-neonPurple to-neonBlue bg-[length:200%] animate-gradientMove bg-clip-text text-transparent">
-    SENGUPTA
-  </span>
+  <span className="block  bg-gradient-to-r from-neonBlue via-neonPurple to-neonBlue
+    bg-[length:200%]
+    animate-gradientMove
+    bg-clip-text text-white
+    drop-shadow-[0_0_12px_rgba(0,240,255,0.6)]">PRODIP</span>
+  <span
+  className="
+    block
+    bg-gradient-to-r from-neonBlue via-neonPurple to-neonBlue
+    bg-[length:200%]
+    animate-gradientMove
+    bg-clip-text text-white
+    drop-shadow-[0_0_12px_rgba(0,240,255,0.6)]
+  
+  "
+>
+  SENGUPTA
+</span>
 </h1>
 
 <p className="text-[clamp(16px,2vw,20px)] text-gray-400 mt-6 leading-relaxed max-w-xl">
@@ -145,11 +159,22 @@ export default function HeroSection() {
      
 
 <Image
-  src="/character.png"
+  src="/c4.png"
   alt="character"
   width={500}
   height={500}
-  className="hero-character"
+  className="
+    absolute right-[5%] bottom-0
+    w-[clamp(620px,30vw,420px)]
+    h-auto
+    object-contain
+    pointer-events-none
+    select-none
+hero-character
+    drop-shadow-[0_0_10px_rgba(0,240,255,0.35)]
+
+    animate-float
+  "
 />
     </section>
   );
