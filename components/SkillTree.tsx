@@ -1,28 +1,31 @@
 "use client";
 
 import { useState } from "react";
+import {
+  Brain,
+  Atom,
+  Code2,
+  Server,
+  Bot,
+  Database,
+  Wind,
+  Box,
+  BookOpen,
+  Cpu,
+} from "lucide-react";
 
 // ── Skill Data ─────────────────────────
 const SKILLS = [
-  {
-    id: "core",
-    label: "Full Stack",
-    icon: "⚡",
-    x: 50,
-    y: 46,
-    core: true,
-    mastered: false,
-    desc: "5+ years building full applications",
-    level: 96,
-  },
-  { id: "react", label: "React", icon: "⚛️", x: 50, y: 14, mastered: true, desc: "Hooks, performance", level: 95 },
-  { id: "ts", label: "TypeScript", icon: "🔷", x: 74, y: 22, mastered: true, desc: "Advanced typing", level: 90 },
-  { id: "css", label: "CSS/GSAP", icon: "🎨", x: 86, y: 46, mastered: true, desc: "Animations", level: 88 },
-  { id: "node", label: "Node.js", icon: "🟢", x: 26, y: 22, mastered: true, desc: "Backend systems", level: 92 },
-  { id: "gql", label: "GraphQL", icon: "💠", x: 14, y: 46, mastered: false, desc: "APIs", level: 80 },
-  { id: "db", label: "Postgres", icon: "🐘", x: 26, y: 70, mastered: false, desc: "DB design", level: 82 },
-  { id: "docker", label: "Docker", icon: "🐳", x: 50, y: 80, mastered: false, desc: "Containers", level: 78 },
-  { id: "aws", label: "AWS", icon: "☁️", x: 74, y: 70, mastered: false, desc: "Cloud infra", level: 74 },
+  { id: "core", label: "GenAI Engineer", icon: Brain, x: 50, y: 46, core: true, desc: "LLM-powered systems", level: 95 },
+  { id: "react", label: "React", icon: Atom, x: 50, y: 14, desc: "UI systems", level: 94 },
+  { id: "js", label: "JavaScript", icon: Code2, x: 74, y: 22, desc: "Logic & async", level: 92 },
+  { id: "node", label: "Node.js", icon: Server, x: 26, y: 22, desc: "Backend APIs", level: 93 },
+  { id: "ai", label: "OpenAI", icon: Bot, x: 14, y: 46, desc: "LLM APIs", level: 88 },
+  { id: "db", label: "MongoDB", icon: Database, x: 26, y: 70, desc: "Data modeling", level: 85 },
+  { id: "css", label: "Tailwind", icon: Wind, x: 86, y: 46, desc: "Design systems", level: 90 },
+  { id: "docker", label: "Docker", icon: Box, x: 50, y: 80, desc: "Containers", level: 75 },
+  { id: "rag", label: "RAG", icon: BookOpen, x: 10, y: 70, desc: "Retrieval pipelines", level: 70 },
+  { id: "vector", label: "Vector DB", icon: Cpu, x: 90, y: 30, desc: "Embeddings", level: 72 },
 ];
 
 type Skill = (typeof SKILLS)[number];
@@ -43,28 +46,27 @@ function Tooltip({ state }: { state: TooltipState }) {
       style={{
         position: "fixed",
         left: state.x + 15,
-        top: state.y - 50,
-        zIndex: 999,
-        background: "#0a0a1a",
-        border: "1px solid #00f0ff",
-        padding: "12px",
-        width: 220,
-        fontSize: 12,
-        pointerEvents: "none",
+        top: state.y - 60,
       }}
+      className="
+        z-[999] w-[220px] text-xs
+        bg-[#0a0f1c] border border-cyan-400/40
+        p-3 rounded-md backdrop-blur-md
+        shadow-[0_0_25px_rgba(0,240,255,0.3)]
+      "
     >
-      <div style={{ color: "#00f0ff", marginBottom: 6 }}>
+      <div className="text-cyan-400 mb-1 font-semibold">
         {state.skill.label}
       </div>
-      <div style={{ color: "#aaa" }}>{state.skill.desc}</div>
 
-      <div style={{ height: 4, background: "#111", marginTop: 10 }}>
+      <div className="text-gray-400 mb-3">
+        {state.skill.desc}
+      </div>
+
+      <div className="h-1 bg-black rounded">
         <div
-          style={{
-            height: "100%",
-            width: `${state.skill.level}%`,
-            background: "#00f0ff",
-          }}
+          className="h-full bg-cyan-400 rounded"
+          style={{ width: `${state.skill.level}%` }}
         />
       </div>
     </div>
@@ -100,14 +102,21 @@ function Node({
   onLeave,
 }: {
   skill: Skill;
-  onEnter: (s: Skill, e: React.MouseEvent) => void;
-  onMove: (e: React.MouseEvent) => void;
+  onEnter: (s: Skill, e: any) => void;
+  onMove: (e: any) => void;
   onLeave: () => void;
 }) {
   const [hover, setHover] = useState(false);
+  const Icon = skill.icon;
 
   return (
     <div
+      className="group absolute text-center"
+      style={{
+        left: `${skill.x}%`,
+        top: `${skill.y}%`,
+        transform: "translate(-50%, -50%)",
+      }}
       onMouseEnter={(e) => {
         setHover(true);
         onEnter(skill, e);
@@ -117,32 +126,45 @@ function Node({
         setHover(false);
         onLeave();
       }}
-      style={{
-        position: "absolute",
-        left: `${skill.x}%`,
-        top: `${skill.y}%`,
-        transform: `translate(-50%, -50%) scale(${hover ? 1.2 : 1})`,
-        textAlign: "center",
-        cursor: "pointer",
-        transition: "0.2s",
+      onTouchStart={(e) => {
+        const touch = e.touches[0];
+        onEnter(skill, {
+          clientX: touch.clientX,
+          clientY: touch.clientY,
+        });
       }}
+      onTouchMove={(e) => {
+        const touch = e.touches[0];
+        onMove({
+          clientX: touch.clientX,
+          clientY: touch.clientY,
+        });
+      }}
+      onTouchEnd={onLeave}
     >
+      {/* ICON CIRCLE */}
       <div
-        style={{
-          width: skill.core ? 90 : 60,
-          height: skill.core ? 90 : 60,
-          borderRadius: "50%",
-          border: "2px solid #00f0ff",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: skill.core ? 36 : 22,
-          boxShadow: hover ? "0 0 30px #00f0ff" : "0 0 10px #00f0ff55",
-        }}
+        className={`
+          flex items-center justify-center rounded-full
+          bg-[#0a0f1c] border border-white/10
+          transition-all duration-300
+
+          ${skill.core ? "w-20 h-20 scale-110" : "w-14 h-14"}
+          ${hover ? "scale-125 border-cyan-400 shadow-[0_0_30px_rgba(0,240,255,0.8)]" : "shadow-[0_0_10px_rgba(0,240,255,0.3)]"}
+        `}
       >
-        {skill.icon}
+        <Icon
+          size={skill.core ? 36 : 22}
+          className="
+            text-cyan-300
+            transition-all duration-300
+            group-hover:text-white
+            group-hover:drop-shadow-[0_0_12px_rgba(0,240,255,1)]
+          "
+        />
       </div>
 
+      {/* LABEL */}
       <div className="text-[10px] mt-1 text-gray-400">
         {skill.label}
       </div>
@@ -150,7 +172,7 @@ function Node({
   );
 }
 
-// ── Main SkillTree ────────────────────
+// ── Main ──────────────────────────────
 export default function SkillTree() {
   const [tooltip, setTooltip] = useState<TooltipState>({
     skill: SKILLS[0],
@@ -160,7 +182,7 @@ export default function SkillTree() {
   });
 
   return (
-    <div className="relative w-full max-w-[900px] h-[550px] mx-auto">
+    <div className="relative w-full max-w-[900px] h-[500px] mx-auto">
 
       <Lines />
 

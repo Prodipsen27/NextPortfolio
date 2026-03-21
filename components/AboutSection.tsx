@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-
+import Image from "next/image";
 // ── Data ───────────────────────────────
 const STATS = [
   { label: "Problem Solving", pct: 96, color: "#00f0ff" },
@@ -14,12 +14,10 @@ const PILLS = [
   "Next.js",
   "JavaScript",
   "Node.js",
-  "GraphQL",
-  "PostgreSQL",
+"MongoDB",
+  "OpenAI",
+  "Gemini",
   "Docker",
-  "AWS",
-  "Redis",
-  "Figma",
 ];
 
 // ── 3D Tilt Card ───────────────────────
@@ -67,13 +65,26 @@ function HoloCard() {
         }}
       />
 
-      {/* Avatar */}
-      <div className="w-20 h-20 rounded-full flex items-center justify-center text-3xl mb-4 bg-gradient-to-r from-cyan-400 to-purple-500 shadow-[0_0_40px_#00f0ff] animate-bounce">
-        🧙
-      </div>
+      
 
-      <h3 className="text-xl font-bold">Prodip Sen</h3>
-      <p className="text-sm text-cyan-400 mb-4">Full-Stack Developer</p>
+{/* Avatar */}
+<div className="
+  relative w-20 h-20 rounded-full overflow-hidden
+  flex items-center justify-center mb-4
+  bg-gradient-to-r from-cyan-400 to-purple-500
+  shadow-[0_0_40px_#00f0ff]
+  animate-bounce
+">
+  <Image
+    src="/c5.png"
+    alt="avatar"
+    fill
+    className="object-cover"
+  />
+</div>
+
+      <h3 className="text-xl font-bold">Prodip Sengupta</h3>
+      <p className="text-sm text-cyan-400 mb-4">Full-Stack Gen AI Developer</p>
 
       {/* Info */}
       <div className="space-y-2 text-sm">
@@ -87,7 +98,7 @@ function HoloCard() {
         </div>
         <div className="flex justify-between text-gray-400">
           <span>Stack</span>
-          <span className="text-white">MERN</span>
+          <span className="text-white">GenAI-MERN</span>
         </div>
       </div>
 
@@ -134,7 +145,7 @@ function BioColumn() {
       </div>
 
       <p className="text-gray-400 leading-relaxed">
-        I focus on full-stack systems — from UI to backend to deployment —
+        I focus on full-stack systems — from UI to backend to deployment to AI agents —
         with attention to performance and user experience.
       </p>
 

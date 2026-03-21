@@ -26,52 +26,72 @@ export default function HeroSection() {
     document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
   };
 
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!charRef.current) return;
+ useEffect(() => {
+  if (!charRef.current) return;
 
-      const x = (e.clientX / window.innerWidth - 0.5) * 20;
-      const y = (e.clientY / window.innerHeight - 0.5) * 15;
+  const isTouch = window.matchMedia("(pointer: coarse)").matches;
 
-      charRef.current.style.transform = `
-        translate(${x}px, ${y}px)
-      `;
-    };
+  let currentX = 0;
+  let currentY = 0;
 
-    const handleScroll = () => {
-      if (!charRef.current) return;
+  const applyTransform = (x: number, y: number, scale = 1) => {
+    if (!charRef.current) return;
 
-      const scroll = window.scrollY;
+    charRef.current.style.transform = `
+      translate(${x}px, ${y}px)
+      scale(${scale})
+    `;
+  };
 
-      charRef.current.style.transform += `
-        translateY(${scroll * 0.05}px)
-      `;
-    };
+  // 🖱 Desktop (mouse)
+  const handleMouseMove = (e: MouseEvent) => {
+    if (isTouch) return;
 
-    // CTA hover interaction
-    const buttons = document.querySelectorAll("a");
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * 15;
 
-    buttons.forEach((btn) => {
-      btn.addEventListener("mouseenter", () => {
-        if (!charRef.current) return;
-        charRef.current.style.transform += " scale(1.08)";
-      });
+    currentX = x;
+    currentY = y;
 
-      btn.addEventListener("mouseleave", () => {
-        if (!charRef.current) return;
-        charRef.current.style.transform =
-          charRef.current.style.transform.replace(" scale(1.08)", "");
-      });
-    });
+    applyTransform(x, y);
+  };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("scroll", handleScroll);
+  // 📱 Touch move (drag)
+  const handleTouchMove = (e: TouchEvent) => {
+    if (!isTouch) return;
 
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+    const touch = e.touches[0];
+
+    const x = (touch.clientX / window.innerWidth - 0.5) * 25;
+    const y = (touch.clientY / window.innerHeight - 0.5) * 20;
+
+    currentX = x;
+    currentY = y;
+
+    applyTransform(x, y);
+  };
+
+  // 👆 Tap effect
+  const handleTouchStart = () => {
+    applyTransform(currentX, currentY, 1.08);
+  };
+
+  const handleTouchEnd = () => {
+    applyTransform(currentX, currentY, 1);
+  };
+
+  window.addEventListener("mousemove", handleMouseMove);
+  window.addEventListener("touchmove", handleTouchMove);
+  window.addEventListener("touchstart", handleTouchStart);
+  window.addEventListener("touchend", handleTouchEnd);
+
+  return () => {
+    window.removeEventListener("mousemove", handleMouseMove);
+    window.removeEventListener("touchmove", handleTouchMove);
+    window.removeEventListener("touchstart", handleTouchStart);
+    window.removeEventListener("touchend", handleTouchEnd);
+  };
+}, []);
 
   return (
     <section
@@ -161,13 +181,13 @@ export default function HeroSection() {
 <div className="hidden md:block">
   {/* Desktop version (your current big image) */}
   <Image
-  src="/c3.png"
+  src="/c1.png"
   alt="character"
   width={500}
   height={500}
   className="
-    absolute right-[] bottom-0
-    w-[clamp(1220px,0vw,120px)]
+    absolute right-[5%] bottom-0
+    w-[clamp(620px,30vw,420px)]
     h-auto
     object-contain
     pointer-events-none

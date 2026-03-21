@@ -449,7 +449,7 @@ a:hover {
 
 @keyframes floatCharacter {
   0%, 100% { transform: translateY(0); }
-  100%      { transform: translateY(-12px); }
+  50%      { transform: translateY(-12px); }
 }
 
 @keyframes pulseGlow {
@@ -467,7 +467,7 @@ a:hover {
 
 @keyframes floatMini {
   0%,100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(-6px); }
 }
 
 .animate-pulseGlow {

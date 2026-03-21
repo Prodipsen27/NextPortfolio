@@ -1,51 +1,67 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 
 // ── Data ───────────────────────────────
 const PROJECTS = [
   {
     id: 1,
+    image: "/grocery.png",
     badge: "Full-Stack",
     badgeColor: "#00f0ff",
     title: "Grocery Delivery Platform",
     short: "MERN-based e-commerce with payments & admin dashboard.",
-    desc: "Developed a full-stack grocery delivery platform with user authentication, dynamic product filtering, cart management, and address handling. Integrated Stripe for secure payments and built an admin dashboard for managing listings. Deployed on Vercel with a MongoDB backend.",
+    desc: "Developed a full-stack grocery delivery platform with authentication, product filtering, cart system, Stripe payments, and admin dashboard for managing orders and inventory.",
     tags: ["React", "Node.js", "MongoDB", "Stripe", "JWT"],
-    metrics: [
-      { v: "Real-time", l: "Orders" },
-      { v: "Secure", l: "Payments" },
-    ],
-    github: "https://github.com/Prodipsen27",
+    github: "https://github.com/Prodipsen27/grocery-app",
     live: "",
   },
   {
     id: 2,
-    badge: "Backend",
+    image: "/property.png",
+    badge: "Frontend-Backend",
     badgeColor: "#7b2fff",
     title: "Property Listing Platform",
-    short: "Full-featured listing app with authentication & image upload.",
-    desc: "Built a property listing platform with authentication using Passport.js, supporting 15+ user actions like listing creation, editing, and reviews. Integrated Cloudinary and Multer for image uploads and used Joi for validation.",
-    tags: ["Node.js", "Express", "MongoDB", "Cloudinary", "Passport.js"],
-    metrics: [
-      { v: "15+", l: "Features" },
-      { v: "100%", l: "Validation" },
-    ],
-    github: "https://github.com/Prodipsen27",
+    short: "Listing platform with authentication & image uploads.",
+    desc: "Built a property listing platform with Passport.js authentication, Cloudinary image uploads, and Joi validation for secure and structured data handling.",
+    tags: ["Node.js", "Express", "MongoDB", "Cloudinary"],
+    github: "https://github.com/Prodipsen27/property-listing",
     live: "",
   },
   {
     id: 3,
+    image: "/artist.jpg",
     badge: "Frontend",
     badgeColor: "#00d4ff",
-    title: "Aurality Music App",
-    short: "Modern music streaming app with API integration.",
-    desc: "Developed a music streaming web application with React and Redux. Implemented music discovery, playlist creation, and seamless playback using real-time APIs.",
-    tags: ["React", "Redux", "Tailwind", "API"],
-    metrics: [
-      { v: "Real-time", l: "Data" },
-      { v: "Smooth", l: "UX" },
-    ],
+    title: "Artist Portfolio Website",
+    short: "Creative portfolio with modern UI/UX.",
+    desc: "Designed and developed a visually rich portfolio website for artists with smooth animations, responsive layouts, and aesthetic UI focused on storytelling.",
+    tags: ["React", "Tailwind", "UI/UX", "Animations"],
+    github: "https://github.com/Prodipsen27/artistly-testproject",
+    live: "",
+  },
+  {
+    id: 4,
+    image: "/taraeffects.jpg",
+    badge: "Creative Dev",
+    badgeColor: "#ff4d6d",
+    title: "TaraEffects Visual Experience",
+    short: "Interactive visual effects and motion-based UI.",
+    desc: "Created a visually immersive web experience with animated effects, smooth transitions, and creative UI interactions focused on aesthetics and engagement.",
+    tags: ["JavaScript", "Animations", "Canvas", "UI"],
+    github: "https://github.com/Prodipsen27/tara-effects",
+    live: "",
+  },
+  {
+    id: 5,
+    image: "/game.jpg",
+    badge: "Basic",
+    badgeColor: "#ffc857",
+    title: "Game Web Experience",
+    short: "Interactive browser-based game interface.",
+    desc: "Built an interactive web-based game experience with engaging UI, animations, and responsive controls to enhance user interaction.",
+    tags: ["JavaScript", "Game UI", "Interaction", "Web"],
     github: "https://github.com/Prodipsen27",
     live: "",
   },
@@ -76,27 +92,46 @@ function ProjectCard({
   return (
     <div
       onClick={() => onOpen(project)}
-      className="p-6 rounded-xl border border-cyan-400/20 bg-[#0a0a1a]
-      hover:border-cyan-400 hover:shadow-[0_0_25px_#00f0ff20]
-      hover:-translate-y-1 hover:scale-[1.02]
-      transition duration-300 cursor-pointer h-full flex flex-col justify-between"
+      className="
+        group rounded-xl overflow-hidden
+        border border-cyan-400/20 bg-[#0a0a1a]
+        hover:border-cyan-400 hover:shadow-[0_0_25px_#00f0ff20]
+        hover:-translate-y-1 hover:scale-[1.02]
+        transition duration-300 cursor-pointer flex flex-col
+      "
     >
-      <div>
-        <Badge label={project.badge} color={project.badgeColor} />
+      {/* 🖼 Image */}
+      <div className="relative h-[180px] overflow-hidden">
+        <Image
+          src={project.image}
+          alt={project.title}
+          fill
+          className="object-cover transition duration-500 group-hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+      </div>
 
-        <h3 className="text-lg mt-4 font-bold">{project.title}</h3>
+      {/* 📦 Content */}
+      <div className="p-5 flex flex-col flex-grow justify-between">
+        <div>
+          <Badge label={project.badge} color={project.badgeColor} />
 
-        <p className="text-sm text-gray-400 mt-2">{project.short}</p>
+          <h3 className="text-lg mt-3 font-bold">{project.title}</h3>
 
-        <div className="flex flex-wrap gap-2 mt-4">
-          {project.tags.map((t) => (
-            <span
-              key={t}
-              className="text-[10px] px-2 py-1 border border-cyan-400/20 text-gray-400 rounded"
-            >
-              {t}
-            </span>
-          ))}
+          <p className="text-sm text-gray-400 mt-2">
+            {project.short}
+          </p>
+
+          <div className="flex flex-wrap gap-2 mt-4">
+            {project.tags.map((t) => (
+              <span
+                key={t}
+                className="text-[10px] px-2 py-1 border border-cyan-400/20 text-gray-400 rounded"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </div>
@@ -112,7 +147,8 @@ function Modal({
   onClose: () => void;
 }) {
   useEffect(() => {
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const esc = (e: KeyboardEvent) =>
+      e.key === "Escape" && onClose();
     document.addEventListener("keydown", esc);
     return () => document.removeEventListener("keydown", esc);
   }, [onClose]);
@@ -127,7 +163,8 @@ function Modal({
       <div
         onClick={(e) => e.stopPropagation()}
         className="bg-[#0a0a1a] border border-cyan-400/30 
-        p-6 sm:p-8 max-w-lg sm:max-w-xl w-[90%] sm:w-full relative rounded-lg"
+        p-6 sm:p-8 max-w-lg sm:max-w-xl w-[90%] sm:w-full 
+        relative rounded-lg"
       >
         <button
           onClick={onClose}
@@ -135,6 +172,16 @@ function Modal({
         >
           ✕
         </button>
+
+        {/* 🖼 Modal Image */}
+        <div className="relative w-full h-[200px] mb-4 rounded overflow-hidden">
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            className="object-cover"
+          />
+        </div>
 
         <h2 className="text-xl sm:text-2xl font-bold mb-4">
           {project.title}
